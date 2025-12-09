@@ -43,6 +43,18 @@ const nextWord = () => {
   displayWord();
 };
 
+const previousWord = () => {
+  index--;
+
+  if (index < 0) {
+    alert("Всі слова завершено! Натисніть 'Restart' щоб почати знову.");
+    index = 0;
+    return;
+  }
+  
+  displayWord();
+};
+
 window.onload = async () => {
   data = await loadData();
   
@@ -59,4 +71,5 @@ window.onload = async () => {
   
   document.getElementById("next").onclick = nextWord;
   document.getElementById("restart").onclick = restart;
+	document.getElementById("previous").onclick = previousWord;
 }
